@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detection AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(-45deg, #1e3c72, #2a5298, #ff416c, #ff4b2b);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Large Background Text */
+        .background-text {
+            position: absolute;
+            font-size: 120px;
+            font-weight: bold;
+            letter-spacing: 10px;
+            color: rgba(255, 255, 255, 0.08);
+            user-select: none;
+            z-index: 0;
+        }
+
+        .background-text.top {
+            top: 10%;
+        }
+
+        .background-text.bottom {
+            bottom: 10%;
+        }
+
+        /* Glass Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 500px;
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            color: white;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            resize: none;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border-radius: 30px;
+            border: none;
+            background: linear-gradient(45deg, #ff416c, #ff4b2b);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        /* Output text in BLACK */
+        .real, .fake, .unknown {
+            color: black;
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 20px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+        }
+
+        .confidence {
+            margin-top: 10px;
+            font-size: 16px;
+            color: black;
+        }
+
+        .warning {
+            color: black;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Large Background Words -->
+    <div class="background-text top">FAKE NEWS</div>
+    <div class="background-text bottom">DETECTION AI</div>
+
+    <div class="container">
+        <h2>📰 Fake News Detection System</h2>
+
+        <form action="/predict" method="post">
+            <textarea name="news" rows="5" placeholder="Enter news text here..."></textarea>
+            <button type="submit">Analyze News</button>
+        </form>
+
+        {% if prediction %}
+            
+            {% if prediction == "REAL" %}
+                <p class="real">Prediction: {{ prediction }}</p>
+
+            {% elif prediction == "FAKE" %}
+                <p class="fake">Prediction: {{ prediction }}</p>
+
+            {% elif prediction == "UNKNOWN DATA" %}
+                <p class="unknown">Prediction: {{ prediction }}</p>
+
+            {% elif prediction == "Please enter some news text" %}
+                <p class="warning">{{ prediction }}</p>
+
+            {% else %}
+                <p>{{ prediction }}</p>
+
+            {% endif %}
+
+        {% endif %}
+
+        {% if confidence and confidence > 0 %}
+            <p class="confidence">Confidence: {{ confidence }}%</p>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
